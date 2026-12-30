@@ -1,0 +1,162 @@
+/* =========================================================================
+   CareSync ERP - Print Templates Stylesheet (css/print.css)
+   ========================================================================= */
+
+#printTemplate,
+#printBillTemplate,
+#printRegReceiptTemplate,
+#printOpdSheetTemplate,
+#printIpdFinalBillTemplate,
+#printIpdSummaryBillTemplate,
+#printProvBillTemplate,
+#printClearancePassTemplate {
+    display: none;
+}
+
+@media print {
+    body, html {
+        background-color: white;
+        margin: 0;
+        padding: 0;
+        font-family: 'Roboto', sans-serif;
+        color: #000;
+        height: auto !important;
+        overflow: visible !important;
+    }
+
+    /* 1. Hide all screen UI, modals & overlays during print */
+    #loginOverlay,
+    .p-header,
+    .pharmacy-sidebar,
+    .toast,
+    .footer,
+    #grnModal,
+    #indentModal,
+    #saveBillModal,
+    #vendorModal,
+    #returnSelectionModal,
+    #prModal,
+    #poAsstConsoleModal,
+    #poManagerModal,
+    #prApprovalModal,
+    #medicineMasterModal,
+    #qrGeneratorModal,
+    #creditSettlementModal,
+    #expenseModal,
+    #ipdServiceModal,
+    #ipdReceiptModal,
+    #shiftHandoverOverlay,
+    #bedTransferModal,
+    #dynamicRegModal,
+    #existingOpdModal,
+    #frontDeskPatientModal,
+    #frontDeskIpdPatientModal,
+    #clinicalProfileModal,
+    #passkeyModal,
+    body[class*="print-"] .pharmacy-shell,
+    body[class*="print-"] #adminSection,
+    body[class*="print-"] .nursing-wrapper,
+    body[class*="print-"] #receptionSection,
+    body[class*="print-"] .modalOverlay,
+    body[class*="print-"] #incidentModal,
+    body[class*="print-"] #nursingHistoryOverlay,
+    body[class*="print-"] #medisysBillModal {
+        display: none !important;
+    }
+
+    /* 2. Show only the requested print template */
+    body.print-indent-active #printTemplate,
+    body.print-bill-active #printBillTemplate,
+    body.print-reg-active #printRegReceiptTemplate,
+    body.print-opd-sheet-active #printOpdSheetTemplate,
+    body.print-ipd-bill-active #printIpdFinalBillTemplate,
+    body.print-ipd-summary-active #printIpdSummaryBillTemplate,
+    body.print-prov-bill-active #printProvBillTemplate,
+    body.print-clearance-active #printClearancePassTemplate {
+        display: block !important;
+        width: 100%;
+        padding: 10px;
+        box-sizing: border-box;
+    }
+
+    /* 3. Common Print Document Layout */
+    .prt-header-container {
+        display: flex;
+        align-items: center;
+        border-bottom: 2px solid #333;
+        padding-bottom: 12px;
+        margin-bottom: 15px;
+    }
+    .prt-logo { height: 60px; margin-right: 15px; }
+    .prt-header-text h2 {
+        margin: 0;
+        font-size: 20px;
+        color: #000;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    .prt-header-text p { margin: 4px 0 0 0; font-size: 13px; color: #444; font-weight: 500; }
+
+    .prt-details-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-bottom: 20px;
+        font-size: 13px;
+    }
+    .prt-lbl { font-weight: bold; color: #555; display: inline-block; width: 110px; }
+    .prt-val {
+        font-weight: 500;
+        color: #000;
+        border-bottom: 1px dashed #ccc;
+        display: inline-block;
+        width: calc(100% - 120px);
+    }
+
+    .prt-med-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 40px;
+        font-size: 13px;
+    }
+    .prt-med-table th {
+        background-color: #f4f4f4 !important;
+        color: #000 !important;
+        font-weight: bold;
+        padding: 10px;
+        border: 1px solid #333;
+        text-transform: uppercase;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+    .prt-med-table td {
+        padding: 8px 10px !important;
+        border: 1px solid #333 !important;
+        color: #000 !important;
+    }
+
+    .prt-signatures {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 60px;
+        text-align: center;
+        font-size: 12px;
+        font-weight: bold;
+    }
+    .sig-line {
+        border-top: 1px solid #000;
+        width: 28%;
+        padding-top: 5px;
+        color: #333;
+    }
+
+    body.canon-mode #printTemplate {
+        padding: 6px;
+        font-size: 12px;
+    }
+
+    @page {
+        margin: 15mm;
+        size: A4 portrait;
+    }
+}
